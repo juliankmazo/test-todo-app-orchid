@@ -28,15 +28,17 @@ export function TodoCard({ todo, onDelete }: TodoCardProps) {
     <div
       ref={setNodeRef}
       style={style}
-      className={`group rounded-lg border border-neutral-800 bg-neutral-900 p-3 ${
-        isDragging ? "opacity-50 shadow-lg shadow-neutral-900/50" : ""
+      className={`group rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-900 ${
+        isDragging ? "opacity-50 shadow-lg" : ""
       }`}
       {...attributes}
       {...listeners}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium text-neutral-100">{todo.title}</p>
+          <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+            {todo.title}
+          </p>
           {todo.description && (
             <p className="mt-1 text-xs text-neutral-500 line-clamp-2">
               {todo.description}
@@ -48,7 +50,7 @@ export function TodoCard({ todo, onDelete }: TodoCardProps) {
             e.stopPropagation();
             onDelete(todo.id);
           }}
-          className="shrink-0 rounded p-1 text-neutral-600 opacity-0 transition-opacity hover:bg-neutral-800 hover:text-neutral-400 group-hover:opacity-100"
+          className="shrink-0 rounded p-1 text-neutral-400 opacity-0 transition-opacity hover:bg-neutral-100 hover:text-neutral-600 dark:text-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-neutral-400 group-hover:opacity-100"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

@@ -24,7 +24,7 @@ export function AddTodo({ onAdd }: AddTodoProps) {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-neutral-200"
+        className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -48,7 +48,7 @@ export function AddTodo({ onAdd }: AddTodoProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-lg border border-neutral-700 bg-neutral-900 p-3"
+      className="rounded-lg border border-neutral-300 bg-white p-3 dark:border-neutral-700 dark:bg-neutral-900"
     >
       <input
         autoFocus
@@ -56,7 +56,7 @@ export function AddTodo({ onAdd }: AddTodoProps) {
         placeholder="Issue title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        className="w-full bg-transparent text-sm font-medium text-neutral-100 placeholder-neutral-600 outline-none"
+        className="w-full bg-transparent text-sm font-medium text-neutral-900 placeholder-neutral-400 outline-none dark:text-neutral-100 dark:placeholder-neutral-600"
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             setIsOpen(false);
@@ -70,7 +70,7 @@ export function AddTodo({ onAdd }: AddTodoProps) {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         rows={2}
-        className="mt-2 w-full resize-none bg-transparent text-xs text-neutral-400 placeholder-neutral-600 outline-none"
+        className="mt-2 w-full resize-none bg-transparent text-xs text-neutral-500 placeholder-neutral-400 outline-none dark:text-neutral-400 dark:placeholder-neutral-600"
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             setIsOpen(false);
@@ -87,7 +87,7 @@ export function AddTodo({ onAdd }: AddTodoProps) {
             setTitle("");
             setDescription("");
           }}
-          className="rounded px-2.5 py-1 text-xs text-neutral-500 transition-colors hover:text-neutral-300"
+          className="rounded px-2.5 py-1 text-xs text-neutral-500 transition-colors hover:text-neutral-700 dark:hover:text-neutral-300"
         >
           Cancel
         </button>

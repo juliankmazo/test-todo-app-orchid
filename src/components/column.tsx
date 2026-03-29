@@ -9,7 +9,7 @@ import { Todo, TodoStatus } from "@/lib/types";
 import { TodoCard } from "./todo-card";
 
 const STATUS_COLORS: Record<TodoStatus, string> = {
-  todo: "bg-neutral-500",
+  todo: "bg-neutral-400 dark:bg-neutral-500",
   in_progress: "bg-yellow-500",
   done: "bg-green-500",
 };
@@ -28,8 +28,12 @@ export function Column({ id, title, todos, onDelete }: ColumnProps) {
     <div className="flex w-80 shrink-0 flex-col">
       <div className="mb-3 flex items-center gap-2 px-1">
         <span className={`h-2 w-2 rounded-full ${STATUS_COLORS[id]}`} />
-        <h2 className="text-sm font-medium text-neutral-300">{title}</h2>
-        <span className="text-xs text-neutral-600">{todos.length}</span>
+        <h2 className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          {title}
+        </h2>
+        <span className="text-xs text-neutral-400 dark:text-neutral-600">
+          {todos.length}
+        </span>
       </div>
 
       <div
